@@ -34,3 +34,13 @@ jobs:
             node "scripts/smoke_${suite}_browser.cjs" || result=1
           done
           exit "$result"
+        env:
+          VISUAL_REVIEW_DIR: ${{ runner.temp }}/haha-visual-review
+      - name: Upload authored visual review evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: authored-visual-review
+          path: ${{ runner.temp }}/haha-visual-review
+          if-no-files-found: ignore
+          retention-days: 7

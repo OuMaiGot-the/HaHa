@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 
 (async () => {
   const base = process.env.PREVIEW_URL || 'http://127.0.0.1:8765/learn/chapter-9/section-9-1/';
-  const pkg = JSON.parse(fs.readFileSync('preview/learn/chapter-9/section-9-1/content/package.json', 'utf8'));
+  const pkg = JSON.parse(fs.readFileSync(require('node:path').join(process.env.PREVIEW_DIR || 'preview', 'learn/chapter-9/section-9-1/content/package.json'), 'utf8'));
   assert(pkg.activities.length > 0, 'Preview has no activities');
   const browser = await chromium.launch({ headless: true });
   try {
@@ -34,6 +34,35 @@ const assert = require('node:assert/strict');
       await page.locator('.question').waitFor();
       assert.equal(await page.locator('.question').innerText(), pkg.activities[0].prompt.en);
       assert.deepEqual(errors, [], 'Browser JavaScript exceptions');
+      await page.close();
+    }
+    // Keyboard activation must survive replacement of each interactive card.
+    for (const locale of ['en', 'ms', 'zh']) {
+      const page = await browser.newPage();
+      for (const mode of ['classification', 'matching', 'selection', 'ordering']) {
+        const activity = pkg.activities.find(a => a.interactionMode === mode);
+        assert(activity, 'Missing focus fixture for ' + mode);
+        await page.goto(base + '/?activity=' + encodeURIComponent(activity.id));
+        await page.locator('#locale').selectOption(locale);
+        const selector = mode === 'ordering' ? '.order-control:not([disabled])' : mode === 'selection' ? '.choices .choice' : '.target-choice';
+        const button = page.locator(selector).first();
+        const identity = await button.evaluate(el => ({...el.dataset}));
+        await button.focus();
+        await page.keyboard.press('Enter');
+        const focused = await page.evaluate(() => ({...document.activeElement.dataset}));
+        if (mode === 'selection') assert.equal(focused.value, identity.value);
+        else {
+          assert.equal(focused.itemId, identity.itemId);
+          if (mode !== 'ordering') assert.equal(focused.targetId, identity.targetId);
+          else {
+            // Move the same item to the boundary, then focus its other control.
+            await page.keyboard.press('Enter');
+            const current = await page.evaluate(() => ({disabled:document.activeElement.disabled,...document.activeElement.dataset}));
+            assert.equal(current.itemId, identity.itemId);
+            assert.equal(current.disabled, false);
+          }
+        }
+      }
       await page.close();
     }
     // Verify answer evaluation, retry, and correct-answer progression on a real MCQ.

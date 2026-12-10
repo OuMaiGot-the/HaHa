@@ -33,6 +33,7 @@ jobs:
           node --check "$(python -c 'from pathlib import Path; from app_generator.domains import resolve_domain; print(resolve_domain(Path(".")).path("visuals", "rendererScript"))')"
           node tests/test_activity_deep_link.js
           node tests/test_interaction_rendering.js
+          node tests/test_visual_review_capture.cjs
           node tests/test_player_controls.js
           node tests/test_learning.js
           node tests/test_study.js
