@@ -126,3 +126,7 @@ subject-switch positions in Physics and Mathematics. Both preview-build and brow
 already-published optional tutor entry so the normal mastery/subject/notes phone
 checks exercise the same header as the live Site. This changes layout and CI
 coverage only; it does not enable a new AI provider or alter learning evidence.
+
+The two preview-publishing workflows also pin Ubuntu 24.04 for their existing
+Playwright browser installer and include the tutor-enabled public layout. These
+GitHub preview pipelines remain separate from the live Sites publication.
