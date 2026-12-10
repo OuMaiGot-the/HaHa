@@ -1,4 +1,4 @@
-.subject-header-actions{display:flex;align-items:center;gap:12px;margin-left:auto;flex-shrink:0;flex-wrap:wrap;max-width:100%}
+.subject-header-actions{display:flex;align-items:center;gap:12px;margin-left:auto;flex-shrink:0}
 .subject-switch{position:relative;margin:0;padding:0;border:0;background:none;font:700 13px "Segoe UI",sans-serif;color:#596976;z-index:35}
 .subject-switch>summary{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;font:inherit;cursor:pointer;list-style:none;white-space:nowrap}
 .subject-switch>summary::-webkit-details-marker{display:none}

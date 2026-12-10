@@ -65,8 +65,8 @@ def main():
             '../catalog.html', '../index.html'), encoding="utf-8")
         hub = output / "index.html"
         hub.write_text(hub.read_text(encoding="utf-8").replace(
-            '<div class="subject-header-actions">',
-            '<div class="subject-header-actions"><a class="settings-shortcut" href="tutor/">Tutor preview · 8.3 friction</a>', 1), encoding="utf-8")
+            '<div class="physics-preferences">',
+            '<div class="physics-preferences"><a class="settings-shortcut" href="tutor/">Tutor preview · 8.3 friction</a>', 1), encoding="utf-8")
     for asset in ("tactile-buttons.css", "tactile-buttons.js"):
         shutil.copyfile(ROOT / "app" / asset, output / asset)
     maths_index = output / "mathematics" / "index.html"
