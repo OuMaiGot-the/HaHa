@@ -13,14 +13,14 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Build independent learner preview
-        run: python scripts/build_catalog_release.py preview
+        run: python scripts/build_catalog_release.py preview --include-tutor-lab
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
