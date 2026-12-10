@@ -131,6 +131,17 @@ function renderMcq(card, activity) {
   card.append(choices);
 }
 
+function focusUpdatedChoice(selector, matches) {
+  const controls = document.querySelectorAll?.(selector) ?? [];
+  for (const control of controls) {
+    if (matches(control) && !control.disabled) {
+      control.focus?.({ preventScroll: true });
+      return true;
+    }
+  }
+  return false;
+}
+
 function renderPlacements(card, activity) {
   const interaction = activity.interaction;
   const groups = element("div", { className: "interaction-groups" });
@@ -142,12 +153,13 @@ function renderPlacements(card, activity) {
       const button = element("button", {
         className: "choice target-choice",
         text: localized(target.label),
-        attributes: { "aria-pressed": String(state.response[item.id] === target.id) },
+        attributes: { "aria-pressed": String(state.response[item.id] === target.id), "data-item-id": item.id, "data-target-id": target.id },
       });
       button.addEventListener("click", () => {
         state.response = { ...state.response, [item.id]: target.id };
         state.checked = false;
         render();
+        focusUpdatedChoice("#app .target-choice", control => control.dataset.itemId === item.id && control.dataset.targetId === target.id);
       });
       targets.append(button);
     }
@@ -164,12 +176,13 @@ function renderSelection(card, activity) {
     const button = element("button", {
       className: "choice",
       text: localized(item.label),
-      attributes: { "aria-pressed": String(selected) },
+      attributes: { "aria-pressed": String(selected), "data-value": item.id },
     });
     button.addEventListener("click", () => {
       state.response = selected ? state.response.filter((id) => id !== item.id) : [...state.response, item.id];
       state.checked = false;
       render();
+      focusUpdatedChoice("#app .choice", control => control.dataset.value === item.id);
     });
     choices.append(button);
   }
@@ -185,7 +198,7 @@ function renderOrdering(card, activity) {
     row.append(element("p", { className: "interaction-item", text: `${labels.position} ${index + 1}: ${localized(byId[itemId].label)}` }));
     const controls = element("div", { className: "order-controls" });
     for (const [text, delta] of [[labels.moveUp, -1], [labels.moveDown, 1]]) {
-      const button = element("button", { className: "secondary order-control", text, attributes: { "aria-label": `${text}: ${localized(byId[itemId].label)}` } });
+      const button = element("button", { className: "secondary order-control", text, attributes: { "aria-label": `${text}: ${localized(byId[itemId].label)}`, "data-item-id": itemId, "data-delta": String(delta) } });
       button.disabled = index + delta < 0 || index + delta >= state.response.length;
       button.addEventListener("click", () => {
         const reordered = [...state.response];
@@ -193,6 +206,10 @@ function renderOrdering(card, activity) {
         state.response = reordered;
         state.checked = false;
         render();
+        const same = direction => control => control.dataset.itemId === itemId && control.dataset.delta === String(direction);
+        if (!focusUpdatedChoice("#app .order-control", same(delta))) {
+          focusUpdatedChoice("#app .order-control", same(-delta));
+        }
       });
       controls.append(button);
     }

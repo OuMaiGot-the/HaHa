@@ -81,3 +81,38 @@ Validation includes pinned import hashes, all authored answer alternatives, host
 input, denominator restrictions, saved/draft recovery, history identity, Mana migration
 and duplicate-reward safeguards, existing browser journeys, new graph/bookmark browser
 coverage, and complete build assets. Accounts and challenges remain later milestones.
+
+## Selective follow-up — 10 December 2026
+
+Reviewed tlyoon `07d196ab3b981643ac767ef77c5a1ddf9065a96c`. AddMath remains
+at the pinned version above. The follow-up adapts three small patterns without
+merging upstream runtime, mastery, progression, source-selection or credential rules:
+
+- Physics placement, selection and ordering controls restore keyboard focus by
+  stable item identity after re-render. At an ordering boundary, focus uses the
+  same item's available opposite-direction button. MCQ radio semantics remain.
+- `scripts/smoke_physics_notes_browser.cjs` optionally creates a visual review pack
+  when `VISUAL_REVIEW_DIR` points to a new directory outside the repository with an
+  existing parent. Each exercised, revealed figure is captured at CSS pixel scale,
+  checked against full figure bounds and recorded by lesson, visual, locale,
+  viewport, PNG hash and rendered-markup hash. Existing packs cannot be overwritten.
+  `manifest.json` remains `complete: false` if the suite fails. A complete pack is
+  still `unreviewed`, never academic approval. This captures only authored notes
+  and synthetic exploration states, without browser storage or learner responses.
+  CI uploads the pack as `authored-visual-review` for seven days. Local packs remain
+  at the explicitly supplied location until the developer removes them. The suite
+  already covers all 15 lessons, three languages and phone/desktop layouts; these
+  images capture exercised states, not every possible model configuration.
+- Activity repair writes bounded source-free diagnostic categories and explicit
+  recovery/exhaustion status. See `app_generator/README.md`. Existing run state,
+  repair budgets and checkpoint handling remain authoritative.
+
+Verification includes real-browser keyboard activation for all four interactive
+modes and three languages, capture validation/failure tests, the notes browser
+suite with capture enabled, injected repair failures, full unit/content checks
+and existing CI suites. No production dependency is added. Sites publication is
+separate; these repository changes do not update a hosted Site automatically.
+
+The browser workflow pins Ubuntu 24.04: the existing Playwright 1.56.1 browser
+installer rejects Ubuntu 26.04 selected by `ubuntu-latest`. The browser test
+dependency stays pinned; the runner change restores its supported OS baseline.

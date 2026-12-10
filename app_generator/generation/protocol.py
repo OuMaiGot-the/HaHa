@@ -8,6 +8,7 @@ from copy import deepcopy
 import re
 from typing import Any, Protocol
 
+from app_generator.filesystem.outputs import write_json_atomic
 from app_generator.domains import DomainProfile, compose_domain_prompt
 from app_generator.generation.assembler import assemble_package, validate_activity_batch, validate_plan
 from app_generator.generation.extraction import parse_json_response
@@ -206,11 +207,14 @@ class GenerationProtocol:
         original: dict[str, Any],
         prompt_factory: Callable[[], str],
     ) -> dict[str, Any]:
+        failures: list[dict[str, object]] = []
         for attempt in range(3):
+            category = "RESPONSE_SHAPE"
             try:
                 replacement = self._stage(name, prompt_factory)
                 if not isinstance(replacement, dict):
                     raise ResponseContractError("Activity repair must return one complete activity object")
+                category = "STABLE_CONTRACT"
                 self._assert_stable_activity_contract(original, replacement)
                 plan = {
                     key: original.get(key)
@@ -222,14 +226,29 @@ class GenerationProtocol:
                 plan["prerequisiteId"] = (
                     recovery.get("prerequisiteId") if isinstance(recovery, dict) else None
                 )
+                category = "SCHEMA_OR_PLAN"
                 validate_activity_batch({"activities": [replacement]}, [plan])
+                category = "INTERACTION_SOLUTION"
                 self._assert_complete_interaction_solution(replacement)
+                if failures:
+                    write_json_atomic(
+                        self.context.diagnostics / f"{name}-repair.json",
+                        {"schemaVersion": 1, "maxAttempts": 3, "outcome": "recovered", "failures": failures},
+                    )
                 return replacement
             except (ResponseContractError, ValueError):
+                # Only fixed categories and bounded counts: no exception text,
+                # prompts, responses, source paths, or content-derived IDs.
+                failures.append({"attempt": attempt + 1, "category": category})
+                write_json_atomic(
+                    self.context.diagnostics / f"{name}-repair.json",
+                    {"schemaVersion": 1, "maxAttempts": 3,
+                     "outcome": "exhausted" if attempt == 2 else "retrying", "failures": failures},
+                )
                 self.context.discard_stage(name)
                 if attempt == 2:
                     raise ResponseContractError(
-                        f"Activity repair for {original.get('id')} did not preserve its stable contract"
+                        f"Activity repair did not preserve its stable contract ({category}; 3 attempts exhausted)"
                     )
         raise AssertionError("unreachable")
 
