@@ -112,3 +112,7 @@ modes and three languages, capture validation/failure tests, the notes browser
 suite with capture enabled, injected repair failures, full unit/content checks
 and existing CI suites. No production dependency is added. Sites publication is
 separate; these repository changes do not update a hosted Site automatically.
+
+The browser workflow pins Ubuntu 24.04: the existing Playwright 1.56.1 browser
+installer rejects Ubuntu 26.04 selected by `ubuntu-latest`. The browser test
+dependency stays pinned; the runner change restores its supported OS baseline.
