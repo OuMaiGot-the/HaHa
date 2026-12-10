@@ -116,3 +116,12 @@ separate; these repository changes do not update a hosted Site automatically.
 The browser workflow pins Ubuntu 24.04: the existing Playwright 1.56.1 browser
 installer rejects Ubuntu 26.04 selected by `ubuntu-latest`. The browser test
 dependency stays pinned; the runner change restores its supported OS baseline.
+
+## Published tutor-enabled header regression — 10 December 2026
+
+Post-publication browser testing found that the existing Tutor preview link plus
+subject switch and Mana button exceeded the phone header width. Header actions
+now wrap within their container. Both preview-build and browser CI include the
+already-published optional tutor entry so the normal mastery/subject/notes phone
+checks exercise the same header as the live Site. This changes layout and CI
+coverage only; it does not enable a new AI provider or alter learning evidence.
