@@ -56,7 +56,8 @@ raised outlines. Original touch and keyboard focus affordances remain.
 
 Final source review restored the original chapter-card helpers unchanged; Learn,
 Form 4 chapter access and return Home were verified after refreshing the app,
-with empty browser error logs.
+with empty browser error logs. Storage warnings are kept outside the collapsed
+reading-settings disclosure, with an added blocked-storage browser assertion.
 
 In-app browser checks verified primary lesson navigation, Composite and Inverse
 links (including keyboard Enter), chapter guide and evaluation, saved questions,

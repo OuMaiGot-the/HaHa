@@ -15,7 +15,8 @@ contract changed. No learner records were migrated or read for the redesign.
 Suggested revision remains available in a native disclosure. Reading settings
 move as the existing DOM controls into a home disclosure and return to their
 original header location on other pages. Controls and their listeners are
-preserved; the disclosure stays open during a settings-triggered redraw. The
+preserved; the disclosure stays open during a settings-triggered redraw. Storage
+warnings appear outside that disclosure so blocked storage remains visible. The
 existing saved-question header shortcut remains available away from home; home
 provides the direct utility. Existing unfinished work still takes priority through
 the original resume notice. The mock's new-learner state contains no resume notice.
