@@ -139,3 +139,8 @@ See [the Maths mastery contract](MATHS_MASTERY.md) for the approved evidence mod
 ## Physics lecture notes
 
 See [Physics notes](PHYSICS_NOTES.md) for multilingual supplementary teaching material, source limits, deterministic visuals and checks. Notes do not modify assessed packages or learning evidence.
+
+## Maths home design
+
+See [the selected chess-home implementation](MATHS_CHESS_HOME.md) and root
+`design-qa.md` for preserved behavior, asset provenance and local review evidence.
