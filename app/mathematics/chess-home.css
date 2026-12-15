@@ -1,0 +1,70 @@
+/* Selected Maths home direction: compact, accessible chess chapter route. */
+.math-nav-icon{display:none}
+body[data-page=home] .math-notice{display:none}
+.chess-home.journey-layout{display:block;max-width:720px;margin:0 auto;color:#22262c;padding:0 0 24px;font-family:"Segoe UI",Arial,sans-serif}
+.chess-intro{padding:0 0 17px}
+.chess-intro::before{content:"Additional Mathematics · Form 4";display:block;color:#646b73;font-size:14px;margin:0 0 16px}
+.chess-intro h1{margin:0 0 7px;font-size:34px;line-height:1.2;letter-spacing:-1px;font-weight:800;color:inherit}
+.chess-intro p{margin:0;font-size:18px;line-height:1.45;color:#646b73}
+.chess-next{padding:0;border:0;background:none}
+.chess-start{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:13px 21px;background:#487719;border:0;border-radius:15px;box-shadow:none;color:#fff;font:800 23px/1.3 "Segoe UI",Arial,sans-serif;cursor:pointer;text-align:left}
+.chess-start:hover{background:#396311}.chess-start img{filter:invert(1);flex-shrink:0}
+.chess-route{position:relative;margin:22px 0 13px;padding:0 0 8px}
+.chess-route-line{position:absolute;left:65px;top:40px;width:82px;height:calc(100% - 91px);object-fit:fill;pointer-events:none;opacity:1}
+.chess-stops{list-style:none;margin:0;padding:0}
+.chess-stop{position:relative;display:flex;align-items:center;min-height:96px;padding-left:96px}
+.chess-stop:first-child{min-height:112px}
+.chess-stop.chess-review{min-height:100px}
+.chess-guide{position:absolute;left:-13px;display:block;width:128px;height:128px;object-fit:contain;pointer-events:none}
+.chess-pawn{top:3px}.chess-king{bottom:-1px}
+.chess-lesson{display:flex;align-items:center;position:relative;gap:12px;width:100%;min-height:72px;padding:12px 6px 12px 0;text-align:left;background:transparent;border:0!important;border-radius:0;box-shadow:none;color:inherit;cursor:pointer;font:inherit}
+.chess-lesson>span:last-child{min-width:0;flex:1}
+.chess-lesson strong{display:block;font-size:23px;line-height:1.18;font-weight:800;letter-spacing:-.6px;overflow-wrap:break-word}
+.chess-lesson small{display:block;margin-top:5px;color:#646b73;font-size:16px;line-height:1.3;font-weight:400}
+.chess-marker{position:relative;display:block;flex:0 0 22px;height:22px;border:3px solid #a3d26c;border-radius:50%;background:#fff}
+.is-next .chess-marker{border-color:#487719}
+.is-next .chess-lesson{background:#eaf5e3;border-radius:28px}
+.chess-review .chess-marker{background:#71aa36;border-color:#71aa36;width:12px;flex-basis:12px;height:12px;margin:0 5px}
+.chess-review .chess-lesson{color:#487719}
+.chess-lesson .chess-practised{font-size:12px;color:#487719;font-weight:700}
+.chess-lesson:hover strong{text-decoration:underline;text-underline-offset:4px}
+.chess-utilities{display:flex;align-items:center;border-top:1px solid #cbd0d3;padding:19px 0;gap:8px}
+.chess-utilities button{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;min-height:44px;padding:6px 4px;background:transparent;border:0;box-shadow:none;border-radius:0;color:inherit;white-space:nowrap;font:750 16px/1.3 "Segoe UI",Arial,sans-serif;cursor:pointer}
+.chess-utilities button+button{border-left:1px solid #cbd0d3}
+.chess-utilities img{flex-shrink:0}
+.chess-support{border-top:1px solid #e0e5e0;padding-top:12px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px 20px}
+.chess-support summary,.chess-guide-link,.chess-progress button{min-height:44px;padding:10px 0;cursor:pointer;color:#426e1f;font:650 14px/1.5 "Segoe UI",Arial,sans-serif;background:transparent;border:0;box-shadow:none;border-radius:0}
+.chess-support details[open]{flex-basis:100%}
+.chess-support .math-appearance{margin:0;padding:12px 0;display:flex;flex-wrap:wrap;gap:14px}
+.chess-support .math-appearance label{font-size:14px}.chess-support .math-appearance select{min-height:44px}
+.chess-support .math-recommendation{margin:8px 0 16px}
+.chess-progress,.chess-disclosure{flex-basis:100%;margin:0;color:#646b73;font-size:13px;line-height:1.5}
+.chess-progress button{padding:6px;min-height:44px}
+.chess-home~button{margin-top:10px}
+/* The home design uses flat controls; retain tactile feedback elsewhere. */
+html body[data-page=home] .chess-home button.tactile-button,
+html body[data-page=home] .chess-home summary.tactile-button{border-width:0!important;box-shadow:none!important;translate:0!important;letter-spacing:normal}
+html body[data-page=home] .chess-home .chess-lesson.tactile-button{border-radius:0!important;font-weight:inherit!important}
+html body[data-page=home] .chess-home .is-next .chess-lesson.tactile-button{border-radius:28px!important}
+html body[data-page=home] .chess-home .chess-utilities button+button{border-left:1px solid #cbd0d3!important}
+html body[data-page=home] .chess-home summary.tactile-button{padding:10px 0;border-radius:0!important}
+body[data-page=home] .resume-work{max-width:720px;margin:12px auto 20px}
+body[data-reading-size=large] .chess-lesson small,body[data-reading-size=large] .chess-intro p{font-size:19px}
+body[data-reading-size=large] .chess-stop{min-height:122px}
+body[data-theme=dark] .chess-home{color:#e8eff3}
+body[data-theme=dark] .chess-intro p,body[data-theme=dark] .chess-intro::before,body[data-theme=dark] .chess-lesson small,body[data-theme=dark] .chess-progress,body[data-theme=dark] .chess-disclosure{color:#b8c6cf}
+body[data-theme=dark] .is-next .chess-lesson{background:#263f31}
+body[data-theme=dark] .chess-marker{background:#17252e}
+body[data-theme=dark] .chess-review .chess-lesson,body[data-theme=dark] .chess-support summary,body[data-theme=dark] .chess-guide-link,body[data-theme=dark] .chess-progress button{color:#b6e787}
+body[data-theme=dark] .chess-utilities img{filter:invert(1)}
+@media(min-width:761px){.chess-home.journey-layout{padding-top:16px}.chess-intro h1{font-size:40px}.chess-route{margin-top:26px}.chess-stop{padding-left:210px;min-height:125px}.chess-stop:first-child{min-height:145px}.chess-stop.chess-review{min-height:145px}.chess-guide{left:55px;width:132px;height:132px}.chess-route-line{left:179px;width:80px}.chess-lesson strong{font-size:28px}.chess-lesson small{font-size:19px}.chess-utilities{padding:22px 0}.chess-utilities button{font-size:20px}}
+@media(max-width:760px){body[data-page=home] .page{padding-top:0}.chess-intro h1{font-size:28px}.chess-intro p{font-size:17px}.chess-intro{padding-bottom:17px}.chess-home.journey-layout{padding-bottom:24px}.topnav .nav-btn{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 12px;font-size:12px;line-height:1.2;border:0!important;border-radius:12px!important;box-shadow:none!important}.math-nav-icon{display:block;width:25px;height:25px}.topnav .nav-btn.active{background:#eaf5d7!important;color:#426e1f}.topnav{min-height:72px;align-items:center}.topnav .nav-btn.active img{filter:invert(33%) sepia(42%) saturate(751%) hue-rotate(47deg)}body[data-theme=dark] .math-nav-icon{filter:invert(1)}.chess-lesson strong{font-size:21px}}
+@media(max-width:359px){.chess-stop{padding-left:88px}.chess-guide{width:90px;height:100px}.chess-route-line{left:64px;width:63px}.chess-lesson{gap:9px}.chess-lesson strong{font-size:19px}.chess-lesson small{font-size:15px}.chess-utilities button{font-size:15px;gap:7px}.chess-intro h1{font-size:25px}.chess-start{font-size:21px}}
+
+@media(max-width:760px){body[data-page=home] .topbar .brand-mark{width:26px;height:30px;font-size:24px}body[data-page=home] .topbar .brand{gap:7px}body[data-page=home] .topbar .brand-name{font-size:14px}}
+
+body[data-page=home] .topbar .brand-name{color:#315f1c}
+body[data-theme=dark][data-page=home] .topbar .brand-name{color:#b6e787}
+.home-reading-settings #savedQuestionsNav{display:none}
+html body[data-page=home] .chess-utilities button.tactile-button{border-radius:0!important}
+@media(max-width:359px){body[data-page=home] .topbar .brand-name{display:none}}

@@ -1,48 +1,89 @@
-# Guided Physics notes — design QA
+# Maths chess-home design QA
 
-## Comparison target
+Selected target: second displayed generated image, `exec-fc3e62c7-104a-414e-a0f3-38ff465f34c4.png` (852 × 1846).
+Logical comparison viewport: 390 × 844, light theme, new learner. Existing app and supplied MeyMey pawn/king artwork retained.
 
-Approved target: the existing HaHa visual system plus the accepted Product Design audit corrections. This is an intentional teaching-flow revision, not a pixel clone of the audited defects. Bright purple, existing typefaces, navigation, chapter artwork and assessed activities remain the reference. Audit source captures live in `../integration-artifacts/physics-notes-design-audit/`.
+## First comparison
 
-Source visual truth paths: `02-notes-start.png`, `04-checks.png`, `05-mobile-language.png` in that audit directory. Revised implementation captures: `../integration-artifacts/guided-notes-qa/after-desktop-start.png`, `after-desktop-checks.png`, `after-mobile-start.png`, `after-mobile-wrong-v2.png`. Images were opened together in the same comparison call; focused check/control captures were inspected separately.
+Evidence: `../integration-artifacts/chess-home-design/comparison-v1.jpg`, source and first capture together.
+The browser reported 390 × 844 CSS pixels, DPR 1; screenshot API returned 375 × 812. Both captures were normalized to 390 × 844 for comparison (same aspect ratio within rounding).
 
-## Viewports and image handling
+- P1: brand truncated in phone header; reduce home header mark/label and wallet padding.
+- P2: Composite functions wraps prematurely; align route marker/label further left and adjust title size.
+- P2: excess vertical rhythm pushes utility actions below the reference position; tighten introductory and first/review stop spacing.
+- P2: inherited global tactile styles add outlines and shadows to route controls; override for home controls while retaining focus and other pages' tactile treatment.
+- P3: original character poses and existing Switch subject wording differ from the generated mock; preserve the real assets and shared navigation contract.
 
-Desktop source and revised native screenshots both measure 1265 × 712 pixels. Phone source and revised native screenshots both measure 375 × 812 pixels. Browser viewport targets were 1280 × 720 at desktop and 390 × 844 at phone width. The browser reports devicePixelRatio 2; its native screenshot API returns the above scaled captures. Both members of each pair use the same backend/native capture behavior, with no author-applied resampling or crop normalization. Pixel dimensions match within each pair.
+## Final comparison and fixes
 
-Compared states: English notes entry at desktop; Chinese notes entry at phone width; explanation/check interaction states at their respective widths. The old phone capture was scrolled slightly to its objectives panel while the new capture begins at the route opening; exact vertical pixel alignment is therefore not asserted for that pair. The corrected hierarchy, translated text, legibility and first teaching content were inspected directly. No incidental browser-scroll difference is treated as a product defect.
+Evidence: [paired source/implementation](docs/design/maths-home-comparison.jpg),
+[selected image](docs/design/maths-home-selected.png),
+[phone capture](docs/design/maths-home-phone.jpg), and
+[desktop capture](docs/design/maths-home-desktop.jpg). The same source and final
+implementation appear together in the comparison image; the header/primary-action
+focused comparison was also inspected at `../integration-artifacts/chess-home-design/comparison-header.jpg`.
+Final light/new-learner capture used the same 390 × 844 CSS viewport and DPR 1;
+source and capture were normalized as above. Desktop was separately inspected at
+1280 × 1024; it has no supplied desktop target and is a responsive adaptation.
 
-## Findings and iteration history
+The prior P1/P2 issues are resolved: the complete brand is visible at the selected
+phone width, lesson labels fit without truncation, the utilities sit above the
+fixed navigation, and route controls use flat backgrounds without inherited
+raised outlines. Original touch and keyboard focus affordances remain.
 
-1. P1 long opening, repeated headings and English objectives: replaced with a single localized authored heading/outcome and an early prerequisite disclosure. In the revised desktop DOM the first teaching section begins at 659 CSS pixels, versus about 1497 in the audit. Accepted intentional content/hierarchy change.
-2. P1 passive answer disclosures: the friction pilot now has optional response choices, misconception-specific feedback, hint/retry/reveal and a five-step worked example. Wrong feedback is visibly red with explanatory text; correct feedback is green with explanatory text. These are independent of mastery/Mana. Accepted.
-3. P2 phone mode-button wrapping: initial phone capture showed Chinese text stacked into a narrow column. Added a full-width row for that control. Recaptured phone opening shows the complete horizontal label and no page-width overflow. Fixed.
-4. P1 contrast cascade: first corrected token was overridden by later shared tactile-button styles. Raised the scoped selector specificity, recaptured the wrong-answer state, and inspected computed foreground rgb(25,5,41) on the unchanged rgb(164,89,239) background. Contrast is approximately 4.8:1. Browser tests assert the actual rendered foreground. Fixed.
-5. P1 prediction spoiled by preceding explanation: moved the direction-revealing paragraph into a later explanation disclosure and placed the prediction before model controls. The model remains optional to reveal. Fixed.
+### Required fidelity surfaces
 
-## Required fidelity surfaces
+- Fonts/typography: existing Segoe UI/Arial system stack, heavy dark chapter and
+  lesson titles, readable secondary labels. Source hierarchy and line counts are
+  retained at 390px. System font glyphs differ slightly from the raster mock (P3).
+- Spacing/layout: one Start/Continue action, compact three-lesson route, king/review
+  ending, two utility actions and persistent phone navigation. The first excessive
+  vertical rhythm and wrapped Composite label were corrected. Supporting reading,
+  revision and progress controls remain below the primary composition.
+- Colors/tokens: white surface, dark ink, restrained green, pale current-step tint.
+  The brand text was darkened for readability and gains a light-green dark-theme
+  treatment. The real primary button is solid green, not the mock's raster shading.
+- Imagery: supplied transparent three-antenna pawn and king retained, no redrawing.
+  All image requests loaded. A transparent generated route connector is decorative;
+  the precise curve differs from the mock (P3) and encodes no learning requirement.
+- Copy/content: chapter/topic names, supporting concept labels, primary action and
+  utilities follow the selected screen. Existing Switch subject wording and shared
+  position are retained. Start becomes Continue using the existing started state;
+  completion, mastery and Mana rules are unchanged. Draft/local-storage disclosures
+  remain below the primary composition.
 
-- Fonts/typography: retained existing family and fallback behavior. Compact note heading uses a 1.55–2rem range instead of the previous large repeated title. Text and mathematical HTML subscripts remain live content. All inspected labels are readable and wrap without truncation.
-- Spacing/layout: compact header, early prerequisites, sticky contents/section position, guided/whole modes and section navigation. Phone controls stack as rows. Long reasoning cards still require normal vertical scrolling; this is expected and does not hide persistent controls or create horizontal overflow.
-- Colors/tokens: retained bright Physics purple; scoped dark foreground fixes normal-size primary-action text contrast. Red/green feedback includes text, not color alone. Maths styling is unchanged.
-- Image quality: original 1536 × 1024 block/table image was generated, inspected and used at its intrinsic aspect ratio with contain sizing. No replacement logo or approximate artwork was introduced. The image is contextual, not a measurement or answer-critical diagram; existing deterministic models still supply scientific arrows/results.
-- Copy/content: English/Malay/Chinese strings cover pilot headings, recovery, controls, hints, choices, feedback and navigation. Display titles and the opening route use authored localized content. No false claim of teacher approval, student testing or durable progress saving appears.
+### Interaction and responsive verification
 
-## Functional inspection and limits
+Final source review restored the original chapter-card helpers unchanged; Learn,
+Form 4 chapter access and return Home were verified after refreshing the app,
+with empty browser error logs. Storage warnings are kept outside the collapsed
+reading-settings disclosure, with an added blocked-storage browser assertion.
 
-Browser inspection exercised contents/next navigation and focus, angle controls/prediction, force highlighting, optional incorrect response and correct retry, English/Chinese switching and phone reflow. Automated browser tests cover Malay as well, all fifteen notes routes, the new pilot and existing subject journeys. Browser console/page-error checks are part of CI; successful CI must be established separately before release.
+In-app browser checks verified primary lesson navigation, Composite and Inverse
+links (including keyboard Enter), chapter guide and evaluation, saved questions,
+focused revision, unfinished-work recovery and progress. Reading settings retain
+selected values across navigation; dark mode and large text render without
+horizontal overflow. Phone widths 320/390 and desktop 1280 were checked. At the
+smallest width the icon retains the link's accessible name while the wordmark is
+hidden. Maths and Physics subject-switch bounds matched exactly at 390px
+(x=142.4609375, y=13). Browser error logs were empty. The final fresh home screenshot
+reported no missing images and no horizontal overflow.
 
-No real learner sessions, expert translation certification, full screen-reader audit, 400% browser zoom audit or teacher review occurred. No mastery/progression/privacy/retention rules or assessed packages changed. In-visit reading state is memory-only and resets on refresh. Applying this guided pattern to the remaining fourteen lessons awaits separate iteration/learner feedback.
+### Verification limits and remaining polish
 
-## Follow-up polish
+- P3: existing shared header controls use the established tactile styling and wording;
+  preserving their position/behavior takes precedence over copying the mock header.
+- P3: system font metrics and the original character poses differ slightly from the
+  generated visual; these are intentional reuse, not missing assets.
+- Screenshot/native-control checks are not full screenreader or device-lab certification.
+- Full existing Python suite: 439 run, 438 passed, one optional live test skipped.
+  Host transient Git config entries were isolated in the test child environment,
+  as in the previous validated Windows runs. All 24 existing JS validation commands
+  passed. Content validation, lint and a complete 15-package tutor-enabled build passed.
+- This is a local review build; the public Site is unchanged.
 
-P3: a phone check card is taller than one viewport once feedback is visible. A shorter optional-feedback presentation could reduce scrolling in a later pass. This does not block reading or retry.
-
-## Implementation checklist
-
-- Approved flow corrections implemented and compared against audit evidence.
-- Phone wrapping and actual color cascade defects fixed and recaptured.
-- Localized guide and contrast tests added; full CI required before publication.
-- No actionable P0/P1/P2 design findings remain in the inspected pilot.
+Implementation checklist: all target assets present; all primary destinations live;
+phone/desktop captures inspected; required fidelity surfaces compared; prior P1/P2
+findings resolved; only bounded P3 differences remain.
 
 final result: passed
